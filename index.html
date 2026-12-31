@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>汕头大学东海岸校区 3D 校园 · E 栋室内导航</title>
@@ -268,9 +268,331 @@
         border-radius: 10px; padding: 0.7rem 1rem; font-size: 0.88rem; line-height: 1.55;
         box-shadow: var(--shadow); display: none;
       }
+
+      /* ---------- landing cover ---------- */
+      body.cover-active #scene { filter: blur(10px) saturate(1.06); transform: scale(1.04); }
+      #scene { transition: filter .9s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+      #cover {
+        position: fixed; inset: 0; z-index: 120; overflow: hidden; color: #123d5a;
+        background:
+          radial-gradient(circle at 16% 18%, rgba(255,255,255,.96), transparent 34%),
+          radial-gradient(circle at 84% 12%, rgba(126,207,255,.5), transparent 34%),
+          linear-gradient(135deg, #f7fcff 0%, #e4f5ff 35%, #c7ebff 68%, #a7dcfb 100%);
+        transition: opacity .65s ease, visibility .65s ease;
+      }
+      #cover[hidden] { display: none !important; }
+      #cover.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+      .cover-grid {
+        position: absolute; inset: 0; opacity: .4; pointer-events: none;
+        background-image: linear-gradient(rgba(58,143,196,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(58,143,196,.13) 1px, transparent 1px);
+        background-size: 46px 46px;
+        transform: perspective(900px) rotateX(62deg) translateY(44%) scale(1.45);
+        transform-origin: center bottom;
+        mask-image: linear-gradient(to top, #000 4%, transparent 68%);
+        -webkit-mask-image: linear-gradient(to top, #000 4%, transparent 68%);
+      }
+      .cover-orb { position: absolute; border-radius: 50%; filter: blur(10px); pointer-events: none; }
+      .cover-orb.one { width: 30rem; height: 30rem; left: -13rem; top: -11rem; background: rgba(255,255,255,.7); }
+      .cover-orb.two { width: 34rem; height: 34rem; right: -13rem; bottom: -15rem; background: rgba(65,168,232,.24); }
+      .cover-shell {
+        position: relative; z-index: 2; width: min(1180px, calc(100% - 2.5rem)); height: 100%;
+        margin: auto; display: flex; flex-direction: column; padding: 1.35rem 0 1.05rem;
+      }
+      .cover-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+      .cover-brand { display: flex; align-items: center; gap: .72rem; color: #28698f; font-size: .74rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+      .cover-logo {
+        width: 2.45rem; height: 2.45rem; border-radius: 13px; display: grid; place-items: center;
+        color: #fff; font-size: .76rem; font-weight: 900; letter-spacing: .02em;
+        background: linear-gradient(145deg, #1b8fd5, #63c9ff);
+        box-shadow: 0 10px 24px rgba(25,132,198,.28), inset 0 1px 0 rgba(255,255,255,.45);
+      }
+      .cover-chip {
+        display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border-radius: 999px;
+        background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9); color: #1e6f9f;
+        font-size: .74rem; font-weight: 800; box-shadow: 0 8px 24px rgba(36,131,185,.12);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .cover-chip::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #35aef0; box-shadow: 0 0 0 4px rgba(53,174,240,.16); }
+      .cover-main { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); align-items: center; gap: 1.8rem; }
+      .cover-copy { padding: 1.2rem 0; }
+      .cover-kicker { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.05rem; color: #1976ae; font-size: .82rem; font-weight: 800; letter-spacing: .07em; }
+      .cover-kicker .line { width: 2.35rem; height: 2px; border-radius: 999px; background: linear-gradient(90deg, #1a8ed4, transparent); }
+      .cover-copy h1 { margin: 0; color: #0d3d5c; font-size: clamp(2.65rem, 5.05vw, 4.8rem); font-weight: 900; line-height: 1.06; letter-spacing: -.045em; text-shadow: 0 2px 0 rgba(255,255,255,.65); }
+      .cover-copy h1 span { display: block; }
+      .cover-copy h1 .accent { color: #1685ca; }
+      .cover-copy .lead { margin: 1.25rem 0 0; max-width: 31rem; color: #41718e; font-size: clamp(1rem, 1.45vw, 1.14rem); line-height: 1.8; }
+      .cover-features { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.3rem; }
+      .cover-feature {
+        display: inline-flex; align-items: center; gap: .42rem; padding: .44rem .74rem; border-radius: 999px;
+        background: rgba(255,255,255,.58); border: 1px solid rgba(255,255,255,.92); color: #226789;
+        font-size: .79rem; font-weight: 700; box-shadow: 0 6px 18px rgba(39,133,184,.08);
+      }
+      .cover-feature i { display: block; width: .46rem; height: .46rem; border-radius: 50%; background: #43b3ef; }
+      .cover-cta {
+        display: inline-flex; align-items: center; gap: .9rem; min-height: 3.6rem; margin-top: 1.8rem;
+        padding: .82rem 1.1rem .82rem 1.45rem; border: 0; border-radius: 999px; cursor: pointer;
+        color: #fff; font-size: 1rem; font-weight: 900; letter-spacing: .01em;
+        background: linear-gradient(135deg, #1785ca 0%, #32aeea 55%, #6bcfff 100%);
+        box-shadow: 0 18px 38px rgba(21,132,199,.33), inset 0 1px 0 rgba(255,255,255,.42);
+        transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+      }
+      .cover-cta:hover { transform: translateY(-3px) scale(1.012); box-shadow: 0 24px 46px rgba(21,132,199,.38); filter: saturate(1.08); }
+      .cover-cta:active { transform: translateY(0) scale(.99); }
+      .cover-cta:focus-visible { outline: 4px solid rgba(18,111,164,.26); outline-offset: 4px; }
+      .cover-cta .arrow { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border-radius: 50%; background: rgba(255,255,255,.2); font-size: 1.13rem; transition: transform .22s ease; }
+      .cover-cta:hover .arrow { transform: translateX(3px); }
+      .cover-note { margin: .82rem 0 0; color: #638ba4; font-size: .77rem; }
+      .cover-visual { position: relative; align-self: stretch; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }
+      .cover-visual::before {
+        content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
+        border: 1px dashed rgba(46,143,200,.32); transform: rotate(-14deg) scaleY(.56); animation: coverSpin 28s linear infinite;
+      }
+      .cover-visual::after { content: ""; position: absolute; width: 64%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(120,208,255,.28), transparent 68%); filter: blur(8px); }
+      .cover-art { position: relative; z-index: 1; width: min(100%, 44rem); max-height: min(70vh, 39rem); filter: drop-shadow(0 30px 34px rgba(26,116,168,.18)); animation: coverFloat 5.8s ease-in-out infinite; }
+      .cover-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+      .cover-float-card {
+        position: absolute; z-index: 2; padding: .65rem .8rem; border-radius: 14px; color: #164d6d;
+        background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.95);
+        box-shadow: 0 14px 34px rgba(21,102,146,.16); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        font-size: .74rem; font-weight: 800; animation: coverCardFloat 4.8s ease-in-out infinite;
+      }
+      .cover-float-card small { display: block; margin-top: .15rem; color: #6c92a9; font-size: .64rem; font-weight: 600; }
+      .cover-float-card.card-a { left: 1%; top: 17%; }
+      .cover-float-card.card-b { right: -1%; bottom: 16%; animation-delay: -2.2s; }
+      .cover-card-dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .35rem; border-radius: 50%; background: #ff6b57; box-shadow: 0 0 0 4px rgba(255,107,87,.14); }
+      .cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-top: .45rem; }
+      .cover-stats { display: flex; gap: 1.6rem; }
+      .cover-stat strong { display: block; color: #0f4f76; font-size: 1rem; line-height: 1.1; }
+      .cover-stat span { display: block; margin-top: .25rem; color: #6a91aa; font-size: .68rem; font-weight: 700; letter-spacing: .05em; }
+      .cover-scroll { display: flex; align-items: center; gap: .5rem; color: #4d7e9a; font-size: .75rem; font-weight: 700; }
+      .cover-scroll i { display: block; width: 1.6rem; height: 1px; background: #64b8e8; }
+      @keyframes coverFloat { 0%,100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-12px) rotate(.4deg); } }
+      @keyframes coverCardFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      @keyframes coverSpin { to { transform: rotate(346deg) scaleY(.56); } }
+      @media (max-width: 900px) {
+        .cover-shell { width: min(calc(100% - 1.5rem), 44rem); padding-top: 1rem; }
+        .cover-main { grid-template-columns: 1fr; gap: .35rem; align-content: center; text-align: center; padding: .8rem 0 .4rem; }
+        .cover-copy { order: 2; padding: .2rem 0 0; }
+        .cover-kicker, .cover-features { justify-content: center; }
+        .cover-copy h1 { font-size: clamp(2.3rem, 10vw, 3.6rem); }
+        .cover-copy .lead { margin: .95rem auto 0; font-size: .96rem; line-height: 1.7; }
+        .cover-features { margin-top: .95rem; }
+        .cover-cta { margin-top: 1.3rem; }
+        .cover-visual { order: 1; min-height: 9rem; height: 31vh; max-height: 17rem; }
+        .cover-art { width: 100%; height: 100%; max-width: 28rem; max-height: 100%; }
+        .cover-art svg { height: 100%; }
+        .cover-float-card.card-a { left: 4%; top: 8%; }
+        .cover-float-card.card-b { right: 4%; bottom: 4%; }
+        .cover-bottom { justify-content: center; padding-top: .15rem; }
+        .cover-stats { gap: 1.1rem; }
+        .cover-scroll { display: none; }
+      }
+      @media (max-width: 520px) {
+        .cover-brand > span:last-child { display: none; }
+        .cover-chip { padding: .34rem .62rem; font-size: .66rem; }
+        .cover-main { padding-top: .2rem; }
+        .cover-visual { height: 27vh; min-height: 8.5rem; }
+        .cover-copy h1 { font-size: clamp(2rem, 11.5vw, 2.85rem); }
+        .cover-copy .lead { margin-top: .72rem; font-size: .86rem; }
+        .cover-features { gap: .32rem; margin-top: .78rem; }
+        .cover-feature { padding: .34rem .52rem; font-size: .68rem; }
+        .cover-cta { min-height: 3.2rem; margin-top: 1rem; padding: .68rem .82rem .68rem 1.05rem; font-size: .89rem; gap: .55rem; }
+        .cover-cta .arrow { width: 1.9rem; height: 1.9rem; }
+        .cover-note, .cover-bottom, .cover-float-card { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cover-art, .cover-float-card, .cover-visual::before { animation: none !important; }
+        .cover-cta, #scene, #cover { transition: none !important; }
+      }
     </style>
   </head>
-  <body>
+  <body class="cover-active">
+<div id="cover" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
+  <div class="cover-grid" aria-hidden="true"></div>
+  <div class="cover-orb one" aria-hidden="true"></div>
+  <div class="cover-orb two" aria-hidden="true"></div>
+  <div class="cover-shell">
+    <div class="cover-top">
+      <div class="cover-brand"><span class="cover-logo">STU</span><span>Shantou University · East Coast Campus</span></div>
+      <div class="cover-chip">3D 数字校园</div>
+    </div>
+    <div class="cover-main">
+      <section class="cover-copy">
+        <div class="cover-kicker"><span class="line"></span>东海岸校区 · 三维校园导览</div>
+        <h1 id="coverTitle"><span>汕头大学</span><span class="accent">东海岸校区</span></h1>
+        <p class="lead">从空中视角漫游校园建筑，探索教学楼、图书馆、体育场馆与生活空间，并一键进入 E 栋 1F–8F 室内导航。</p>
+        <div class="cover-features">
+          <span class="cover-feature"><i></i>3D 校园总览</span>
+          <span class="cover-feature"><i></i>E 栋 1F–8F</span>
+          <span class="cover-feature"><i></i>跨层寻路</span>
+        </div>
+        <button type="button" id="enterCampusBtn" class="cover-cta">进入汕头大学东海岸校区总览<span class="arrow" aria-hidden="true">→</span></button>
+        <p class="cover-note">已为你预加载 3D 模型，点击后即可开始探索。</p>
+      </section>
+      <div class="cover-visual" aria-hidden="true">
+        <div class="cover-art">
+          <svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="东海岸校区三维校园插画">
+            <defs>
+              <linearGradient id="cvBaseSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3f3"/><stop offset="1" stop-color="#51a9dc"/></linearGradient>
+              <linearGradient id="cvBaseTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9f8ff"/><stop offset="1" stop-color="#cdeeff"/></linearGradient>
+              <linearGradient id="cvLawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f9f1"/><stop offset="1" stop-color="#b9e8d4"/></linearGradient>
+              <linearGradient id="cvWater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe0ff"/><stop offset="1" stop-color="#49b5ef"/></linearGradient>
+              <linearGradient id="cvTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4effe"/></linearGradient>
+              <linearGradient id="cvLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e5fb"/><stop offset="1" stop-color="#7ac4eb"/></linearGradient>
+              <linearGradient id="cvRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc8ec"/><stop offset="1" stop-color="#459bcf"/></linearGradient>
+              <linearGradient id="cvGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f8ff"/><stop offset=".55" stop-color="#8cd4f7"/><stop offset="1" stop-color="#3e9ed5"/></linearGradient>
+              <linearGradient id="cvPin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8b72"/><stop offset="1" stop-color="#ef5d4d"/></linearGradient>
+              <radialGradient id="cvGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#69caff" stop-opacity=".42"/><stop offset="1" stop-color="#69caff" stop-opacity="0"/></radialGradient>
+              <filter id="cvSoft" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="11"/></filter>
+              <clipPath id="cvIslandClip"><ellipse cx="380" cy="423" rx="300" ry="100"/></clipPath>
+            </defs>
+            <ellipse cx="380" cy="478" rx="286" ry="80" fill="#49a4d8" opacity=".2" filter="url(#cvSoft)"/>
+            <ellipse cx="380" cy="452" rx="300" ry="101" fill="url(#cvBaseSide)"/>
+            <ellipse cx="380" cy="429" rx="300" ry="100" fill="url(#cvBaseTop)" stroke="#ffffff" stroke-width="3"/>
+            <ellipse cx="380" cy="423" rx="328" ry="113" fill="none" stroke="#399ad1" stroke-opacity=".32" stroke-width="2" stroke-dasharray="7 11" transform="rotate(-8 380 423)"/>
+            <g clip-path="url(#cvIslandClip)">
+              <ellipse cx="380" cy="420" rx="290" ry="91" fill="url(#cvGlow)"/>
+              <path d="M92 402 C176 345 291 340 392 374 C487 406 591 411 662 372" fill="none" stroke="#b2d8e9" stroke-width="18" stroke-linecap="round" opacity=".9"/>
+              <path d="M174 464 C238 405 326 370 445 349 C520 335 588 326 642 302" fill="none" stroke="#c3e1ee" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+              <path d="M84 367 C151 391 207 418 257 458 L184 474 C123 445 79 412 84 367 Z" fill="url(#cvWater)" opacity=".95"/>
+              <path d="M116 392 C165 407 206 431 238 459" fill="none" stroke="#e8f9ff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+              <path d="M145 391 C188 408 226 430 258 454" fill="none" stroke="#83d5fb" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+              <path d="M161 349 L287 286 L393 345 L267 408 Z" fill="url(#cvLawn)"/>
+              <path d="M405 352 L523 288 L629 342 L511 405 Z" fill="url(#cvLawn)"/>
+              <path d="M238 420 L329 371 L414 416 L322 467 Z" fill="url(#cvLawn)" opacity=".9"/>
+              <path d="M100 416 L170 378 L230 411 L158 451 Z" fill="url(#cvLawn)" opacity=".82"/>
+              <path d="M172 445 C235 419 285 423 338 445" fill="none" stroke="#f8fdff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+              <path d="M467 422 C524 396 571 393 624 408" fill="none" stroke="#f8fdff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+
+              <!-- back-left tower -->
+              <g opacity=".96">
+                <path d="M84 252 L118 233 L153 251 L119 271 Z" fill="url(#cvTop)"/>
+                <path d="M84 252 L119 271 L119 340 L84 321 Z" fill="url(#cvLeft)"/>
+                <path d="M119 271 L153 251 L153 320 L119 340 Z" fill="url(#cvRight)"/>
+                <path d="M125 274 L146 263 M125 286 L146 275 M125 298 L146 287 M125 310 L146 299" stroke="#dff6ff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+                <path d="M91 262 L112 273 M91 274 L112 285 M91 286 L112 297 M91 298 L112 309" stroke="#76c5ee" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+              </g>
+
+              <!-- library tower -->
+              <g>
+                <path d="M176 231 L239 197 L303 231 L241 266 Z" fill="url(#cvTop)"/>
+                <path d="M176 231 L241 266 L241 339 L176 304 Z" fill="url(#cvLeft)"/>
+                <path d="M241 266 L303 231 L303 304 L241 339 Z" fill="url(#cvGlass)"/>
+                <path d="M185 242 L233 269 M185 254 L233 281 M185 266 L233 293 M185 278 L233 305 M185 290 L233 317" stroke="#73c1e9" stroke-width="4" stroke-linecap="round" opacity=".62"/>
+                <path d="M249 271 L295 245 M249 283 L295 257 M249 295 L295 269 M249 307 L295 281 M249 319 L295 293" stroke="#dff7ff" stroke-width="4" stroke-linecap="round" opacity=".72"/>
+                <path d="M201 217 L239 197 L281 220 L242 240 Z" fill="#e9f8ff" opacity=".92"/>
+              </g>
+
+              <!-- back-right lab blocks -->
+              <g>
+                <path d="M446 204 L499 174 L559 206 L506 237 Z" fill="url(#cvTop)"/>
+                <path d="M446 204 L506 237 L506 288 L446 255 Z" fill="url(#cvLeft)"/>
+                <path d="M506 237 L559 206 L559 257 L506 288 Z" fill="url(#cvRight)"/>
+                <path d="M518 242 L550 224 M518 253 L550 235 M518 264 L550 246" stroke="#e4f7ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+                <path d="M512 244 L554 219 L601 244 L559 270 Z" fill="url(#cvTop)"/>
+                <path d="M512 244 L559 270 L559 310 L512 284 Z" fill="url(#cvLeft)"/>
+                <path d="M559 270 L601 244 L601 284 L559 310 Z" fill="url(#cvRight)"/>
+                <path d="M568 275 L593 260 M568 286 L593 271" stroke="#dff6ff" stroke-width="4" stroke-linecap="round" opacity=".72"/>
+                <path d="M482 214 L502 203 L530 218 L510 230 Z" fill="#cceeff" opacity=".95"/>
+              </g>
+
+              <!-- back-right tower -->
+              <g>
+                <path d="M614 257 L647 239 L680 257 L647 276 Z" fill="url(#cvTop)"/>
+                <path d="M614 257 L647 276 L647 335 L614 316 Z" fill="url(#cvLeft)"/>
+                <path d="M647 276 L680 257 L680 316 L647 335 Z" fill="url(#cvRight)"/>
+                <path d="M653 279 L674 268 M653 291 L674 280 M653 303 L674 292 M653 315 L674 304" stroke="#e2f7ff" stroke-width="4" stroke-linecap="round" opacity=".72"/>
+              </g>
+
+              <!-- E building north tower -->
+              <g>
+                <ellipse cx="374" cy="301" rx="78" ry="28" fill="#3c96c9" opacity=".18"/>
+                <path d="M297 225 L373 184 L451 224 L374 267 Z" fill="url(#cvTop)"/>
+                <path d="M297 225 L374 267 L374 323 L297 281 Z" fill="url(#cvLeft)"/>
+                <path d="M374 267 L451 224 L451 280 L374 323 Z" fill="url(#cvRight)"/>
+                <path d="M335 226 L374 205 L410 225 L371 247 Z" fill="#c7ebff"/>
+                <path d="M335 226 L371 247 L371 261 L335 240 Z" fill="#8bcfee"/>
+                <path d="M371 247 L410 225 L410 239 L371 261 Z" fill="#65b5e1"/>
+                <path d="M381 274 L438 243 M381 286 L438 255 M381 298 L438 267 M381 310 L438 279" stroke="#dff7ff" stroke-width="4" stroke-linecap="round" opacity=".74"/>
+                <path d="M310 245 L355 269 M310 257 L355 281 M310 269 L355 293 M310 281 L355 305" stroke="#70bfe8" stroke-width="4" stroke-linecap="round" opacity=".58"/>
+              </g>
+
+              <!-- E building south tower -->
+              <g>
+                <ellipse cx="337" cy="379" rx="88" ry="31" fill="#2d8bc1" opacity=".2"/>
+                <path d="M252 297 L336 250 L416 293 L333 340 Z" fill="url(#cvTop)"/>
+                <path d="M252 297 L333 340 L333 397 L252 353 Z" fill="url(#cvLeft)"/>
+                <path d="M333 340 L416 293 L416 350 L333 397 Z" fill="url(#cvRight)"/>
+                <path d="M295 297 L336 274 L379 297 L338 321 Z" fill="#c7ebff"/>
+                <path d="M295 297 L338 321 L338 337 L295 313 Z" fill="#88cdee"/>
+                <path d="M338 321 L379 297 L379 313 L338 337 Z" fill="#5faedc"/>
+                <path d="M341 348 L403 313 M341 360 L403 325 M341 372 L403 337 M341 384 L403 349" stroke="#e3f8ff" stroke-width="4" stroke-linecap="round" opacity=".76"/>
+                <path d="M264 314 L318 344 M264 326 L318 356 M264 338 L318 368 M264 350 L318 380" stroke="#6bb9e4" stroke-width="4" stroke-linecap="round" opacity=".58"/>
+                <path d="M269 301 L332 266 L396 296" fill="none" stroke="#ffffff" stroke-width="2" opacity=".75"/>
+              </g>
+
+              <!-- stadium -->
+              <g>
+                <ellipse cx="545" cy="430" rx="92" ry="44" fill="#3d97ca" opacity=".18"/>
+                <ellipse cx="545" cy="423" rx="92" ry="45" fill="#55b4e5"/>
+                <ellipse cx="545" cy="416" rx="92" ry="44" fill="#effbff" stroke="#ffffff" stroke-width="2"/>
+                <ellipse cx="545" cy="415" rx="73" ry="33" fill="#d8f3ff" stroke="#79c8ee" stroke-width="3"/>
+                <ellipse cx="545" cy="414" rx="54" ry="22" fill="#b9e7d3"/>
+                <path d="M503 414 L587 414 M545 396 L545 432" stroke="#ffffff" stroke-width="2" opacity=".76"/>
+                <ellipse cx="545" cy="414" rx="54" ry="22" fill="none" stroke="#ffffff" stroke-width="2" opacity=".75"/>
+              </g>
+
+              <!-- trees -->
+              <g fill="#77c7ad">
+                <circle cx="196" cy="397" r="7"/><circle cx="214" cy="407" r="5"/><circle cx="235" cy="385" r="6"/>
+                <circle cx="456" cy="385" r="6"/><circle cx="477" cy="396" r="5"/><circle cx="428" cy="448" r="6"/>
+                <circle cx="619" cy="376" r="6"/><circle cx="164" cy="359" r="5"/><circle cx="576" cy="360" r="5"/>
+              </g>
+              <g fill="#b6ead9">
+                <circle cx="190" cy="394" r="4"/><circle cx="232" cy="382" r="4"/><circle cx="603" cy="354" r="4"/>
+              </g>
+            </g>
+
+            <!-- navigation pin -->
+            <g>
+              <ellipse cx="372" cy="219" rx="22" ry="8" fill="#ff6b57" opacity=".18"/>
+              <circle cx="372" cy="203" r="34" fill="none" stroke="#ff6b57" stroke-width="2" stroke-dasharray="4 8" opacity=".46"/>
+              <path d="M372 142 C351 142 335 158 335 179 C335 208 372 239 372 239 C372 239 409 208 409 179 C409 158 393 142 372 142 Z" fill="url(#cvPin)" stroke="#ffffff" stroke-width="3"/>
+              <circle cx="372" cy="178" r="13" fill="#ffffff"/>
+              <circle cx="372" cy="178" r="6" fill="#ff6b57"/>
+            </g>
+
+            <!-- floating isometric accents -->
+            <g opacity=".88">
+              <path d="M90 118 L117 103 L144 118 L117 133 Z" fill="#ffffff"/>
+              <path d="M90 118 L117 133 L117 158 L90 143 Z" fill="#bde6fb"/>
+              <path d="M117 133 L144 118 L144 143 L117 158 Z" fill="#69bce7"/>
+              <path d="M630 104 L655 90 L680 104 L655 118 Z" fill="#ffffff"/>
+              <path d="M630 104 L655 118 L655 141 L630 127 Z" fill="#bde6fb"/>
+              <path d="M655 118 L680 104 L680 127 L655 141 Z" fill="#69bce7"/>
+              <circle cx="686" cy="189" r="7" fill="#8bd8ff"/>
+              <circle cx="75" cy="232" r="5" fill="#63bee9"/>
+              <path d="M546 78 L553 88 L546 98 L539 88 Z" fill="#74c9f1" opacity=".8"/>
+              <path d="M169 139 L175 147 L169 155 L163 147 Z" fill="#8bd8ff" opacity=".8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="cover-float-card card-a"><span class="cover-card-dot"></span>E 栋室内导航<small>1F–8F · 跨层寻路</small></div>
+        <div class="cover-float-card card-b">30 个校园地点<small>点击建筑即可探索</small></div>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-stats">
+        <div class="cover-stat"><strong>30</strong><span>校园地点</span></div>
+        <div class="cover-stat"><strong>8F</strong><span>E 栋楼层</span></div>
+        <div class="cover-stat"><strong>360°</strong><span>自由视角</span></div>
+      </div>
+      <div class="cover-scroll"><i></i>拖动旋转 · 滚轮缩放 · 点击建筑探索</div>
+    </div>
+  </div>
+</div>
+
+
     <div id="scene" aria-label="汕头大学东海岸校区三维场景"></div>
 
     <div id="searchBox" class="glass">
@@ -1679,6 +2001,33 @@ function closeGuide() {
     try { eNavReturnFocus.focus(); } catch (err) {}
   }
 }
+/* Prewarm Navi E as soon as the user shows intent (hover/click E building),
+   so opening the navigation usually feels instant. */
+function prewarmENav() {
+  if (!eNavFrame.getAttribute("src")) ensureENavFrame();
+}
+var _eShowInfoBeforePrewarm = showInfo;
+showInfo = function (p) {
+  _eShowInfoBeforePrewarm(p);
+  if (p && p.key === "teach-e") prewarmENav();
+};
+if (typeof renderer !== "undefined" && renderer.domElement && typeof raycaster !== "undefined" && typeof pickables !== "undefined") {
+  renderer.domElement.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse" || eNavFrame.getAttribute("src")) return;
+    pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    var hits = raycaster.intersectObjects(pickables, true);
+    for (var i = 0; i < hits.length; i++) {
+      var o = hits[i].object;
+      while (o && !o.userData.key) o = o.parent;
+      if (o && o.userData.key === "teach-e") { prewarmENav(); break; }
+    }
+  });
+}
+window.addEventListener("message", function (e) {
+  if (e.source === eNavFrame.contentWindow && e.data && e.data.type === "navi-e-close") closeGuide();
+});
 document.getElementById("eGuideClose").addEventListener("click", closeGuide);
 document.getElementById("eGuideCloseTop").addEventListener("click", closeGuide);
 document.addEventListener("keydown", function (e) {
@@ -1687,6 +2036,29 @@ document.addEventListener("keydown", function (e) {
 document.addEventListener("click", function (e) {
   if (e.target && e.target.id === "eGuideBtn") openGuide(1, null);
 });
+</script>
+<script>
+(function () {
+  "use strict";
+  var cover = document.getElementById("cover");
+  var enterBtn = document.getElementById("enterCampusBtn");
+  if (!cover || !enterBtn) return;
+  var leaving = false;
+  function enterCampus() {
+    if (leaving) return;
+    leaving = true;
+    cover.classList.add("is-leaving");
+    document.body.classList.remove("cover-active");
+    window.setTimeout(function () {
+      if (typeof prewarmENav === "function") prewarmENav();
+    }, 4000);
+    window.setTimeout(function () { cover.hidden = true; }, 720);
+  }
+  enterBtn.addEventListener("click", enterCampus);
+  document.addEventListener("keydown", function (e) {
+    if (!leaving && e.key === "Tab") { e.preventDefault(); enterBtn.focus(); }
+  });
+})();
 </script>
 </body>
 </html>
