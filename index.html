@@ -405,7 +405,10 @@
         .cover-cta, #scene, #cover { transition: none !important; }
       }
     </style>
-  </head>
+      <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://gcore.jsdelivr.net">
+    <link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin>
+</head>
   <body class="cover-active">
 <div id="cover" role="dialog" aria-modal="true" aria-labelledby="coverTitle">
   <div class="cover-grid" aria-hidden="true"></div>
@@ -2051,7 +2054,7 @@ document.addEventListener("click", function (e) {
     document.body.classList.remove("cover-active");
     window.setTimeout(function () {
       if (typeof prewarmENav === "function") prewarmENav();
-    }, 4000);
+    }, 1500);
     window.setTimeout(function () { cover.hidden = true; }, 720);
   }
   enterBtn.addEventListener("click", enterCampus);
