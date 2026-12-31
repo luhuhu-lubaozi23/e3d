@@ -330,8 +330,9 @@
         font-size: .79rem; font-weight: 700; box-shadow: 0 6px 18px rgba(39,133,184,.08);
       }
       .cover-feature i { display: block; width: .46rem; height: .46rem; border-radius: 50%; background: #43b3ef; }
+      .cover-cta-row { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; margin-top: 1.8rem; }
       .cover-cta {
-        display: inline-flex; align-items: center; gap: .9rem; min-height: 3.6rem; margin-top: 1.8rem;
+        display: inline-flex; align-items: center; gap: .9rem; min-height: 3.6rem;
         padding: .82rem 1.1rem .82rem 1.45rem; border: 0; border-radius: 999px; cursor: pointer;
         color: #fff; font-size: 1rem; font-weight: 900; letter-spacing: .01em;
         background: linear-gradient(135deg, #1785ca 0%, #32aeea 55%, #6bcfff 100%);
@@ -343,6 +344,19 @@
       .cover-cta:focus-visible { outline: 4px solid rgba(18,111,164,.26); outline-offset: 4px; }
       .cover-cta .arrow { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border-radius: 50%; background: rgba(255,255,255,.2); font-size: 1.13rem; transition: transform .22s ease; }
       .cover-cta:hover .arrow { transform: translateX(3px); }
+      .cover-cta-secondary {
+        min-height: 3.25rem; padding: .66rem 1rem .66rem .78rem;
+        color: #126fa6; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.96);
+        box-shadow: 0 12px 28px rgba(21,132,199,.14);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .cover-cta-secondary:hover { color: #0d5d88; background: #fff; box-shadow: 0 18px 36px rgba(21,132,199,.2); filter: none; }
+      .cover-cta-secondary .cta-e {
+        display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px;
+        color: #fff; font-size: .82rem; font-weight: 900;
+        background: linear-gradient(135deg, #178bce, #60c6fa); box-shadow: 0 5px 14px rgba(37,99,235,.22);
+      }
+      .cover-cta-secondary .arrow { width: 2rem; height: 2rem; color: #1685ca; background: rgba(35,148,213,.12); }
       .cover-note { margin: .82rem 0 0; color: #638ba4; font-size: .77rem; }
       .cover-visual { position: relative; align-self: stretch; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }
       .cover-visual::before {
@@ -379,7 +393,7 @@
         .cover-copy h1 { font-size: clamp(2.3rem, 10vw, 3.6rem); }
         .cover-copy .lead { margin: .95rem auto 0; font-size: .96rem; line-height: 1.7; }
         .cover-features { margin-top: .95rem; }
-        .cover-cta { margin-top: 1.3rem; }
+        .cover-cta-row { margin-top: 1.3rem; align-items: center; }
         .cover-visual { order: 1; min-height: 9rem; height: 31vh; max-height: 17rem; }
         .cover-art { width: 100%; height: 100%; max-width: 28rem; max-height: 100%; }
         .cover-art svg { height: 100%; }
@@ -398,7 +412,8 @@
         .cover-copy .lead { margin-top: .72rem; font-size: .86rem; }
         .cover-features { gap: .32rem; margin-top: .78rem; }
         .cover-feature { padding: .34rem .52rem; font-size: .68rem; }
-        .cover-cta { min-height: 3.2rem; margin-top: 1rem; padding: .68rem .82rem .68rem 1.05rem; font-size: .89rem; gap: .55rem; }
+        .cover-cta-row { margin-top: 1rem; gap: .6rem; align-items: stretch; width: 100%; }
+        .cover-cta { width: 100%; justify-content: center; min-height: 3.2rem; padding: .68rem .82rem .68rem 1.05rem; font-size: .89rem; gap: .55rem; }
         .cover-cta .arrow { width: 1.9rem; height: 1.9rem; }
         .cover-note, .cover-bottom, .cover-float-card { display: none; }
       }
@@ -431,7 +446,10 @@
           <span class="cover-feature"><i></i>E 栋 1F–8F</span>
           <span class="cover-feature"><i></i>跨层寻路</span>
         </div>
-        <button type="button" id="enterCampusBtn" class="cover-cta">进入汕头大学东海岸校区总览<span class="arrow" aria-hidden="true">→</span></button>
+        <div class="cover-cta-row">
+          <button type="button" id="enterCampusBtn" class="cover-cta">进入汕头大学东海岸校区总览<span class="arrow" aria-hidden="true">→</span></button>
+          <button type="button" id="enterENavBtn" class="cover-cta cover-cta-secondary"><span class="cta-e" aria-hidden="true">E</span>直达 E 栋教学楼导航<span class="arrow" aria-hidden="true">→</span></button>
+        </div>
         <p class="cover-note">已为你预加载 3D 模型，点击后即可开始探索。</p>
       </section>
       <div class="cover-visual" aria-hidden="true">
@@ -2081,7 +2099,8 @@ document.addEventListener("click", function (e) {
   "use strict";
   var cover = document.getElementById("cover");
   var enterBtn = document.getElementById("enterCampusBtn");
-  if (!cover || !enterBtn) return;
+  var eNavBtn = document.getElementById("enterENavBtn");
+  if (!cover || !enterBtn || !eNavBtn) return;
   var leaving = false;
   function enterCampus() {
     if (leaving) return;
@@ -2093,12 +2112,29 @@ document.addEventListener("click", function (e) {
     }, 1500);
     window.setTimeout(function () { cover.hidden = true; }, 720);
   }
+  function enterENav() {
+    if (leaving) return;
+    if (typeof prewarmENav === "function") prewarmENav();
+    if (typeof openGuide === "function") openGuide(1, null);
+    leaving = true;
+    cover.classList.add("is-leaving");
+    document.body.classList.remove("cover-active");
+    window.setTimeout(function () { cover.hidden = true; }, 720);
+  }
   enterBtn.addEventListener("click", enterCampus);
+  eNavBtn.addEventListener("click", enterENav);
   window.setTimeout(function () {
     if (typeof prewarmENav === "function") prewarmENav();
   }, 1200);
   document.addEventListener("keydown", function (e) {
-    if (!leaving && e.key === "Tab") { e.preventDefault(); enterBtn.focus(); }
+    if (leaving || e.key !== "Tab") return;
+    if (document.activeElement !== enterBtn && document.activeElement !== eNavBtn) {
+      e.preventDefault(); enterBtn.focus();
+    } else if (e.shiftKey && document.activeElement === enterBtn) {
+      e.preventDefault(); eNavBtn.focus();
+    } else if (!e.shiftKey && document.activeElement === eNavBtn) {
+      e.preventDefault(); enterBtn.focus();
+    }
   });
 })();
 </script>
