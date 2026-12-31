@@ -3,13 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>E 栋教学楼 · 2.5D 室内导航</title>
     <link rel="icon" type="image/png" sizes="180x180" href="TemplateData/app-icon.png?v=3">
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
     <link rel="shortcut icon" href="favicon.ico?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="TemplateData/app-icon.png?v=3">
     <link rel="stylesheet" href="TemplateData/style.css">
+  
+    <style id="mobile-zoom-guard">
+      html, body { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+      input, textarea, [contenteditable="true"] { font-size: 16px !important; }
+      #unity-canvas { touch-action: none; }
+    </style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -98,7 +104,7 @@
 
         var meta = document.createElement('meta');
         meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=yes, viewport-fit=cover';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
@@ -137,6 +143,72 @@
 
       document.body.appendChild(script);
 
+    </script>
+  
+    <script id="mobile-keyboard-viewport-guard">
+      (function () {
+        "use strict";
+        var docEl = document.documentElement;
+        function isTextControl(el) {
+          return !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
+        }
+        function enforceFontSize(el) {
+          if (!el) return;
+          if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+            el.style.setProperty("font-size", "16px", "important");
+          }
+        }
+        function resetViewportPosition() {
+          try { window.scrollTo(0, 0); } catch (e) {}
+          if (docEl) docEl.scrollTop = 0;
+          if (document.body) document.body.scrollTop = 0;
+        }
+        function protectControl(el) {
+          if (!isTextControl(el)) return;
+          enforceFontSize(el);
+          if (el.dataset && el.dataset.naviZoomGuard === "1") return;
+          if (el.dataset) el.dataset.naviZoomGuard = "1";
+          el.addEventListener("focus", function () {
+            enforceFontSize(el);
+            window.setTimeout(resetViewportPosition, 30);
+            window.setTimeout(resetViewportPosition, 220);
+          });
+        }
+        document.addEventListener("focusin", function (e) {
+          if (!isTextControl(e.target)) return;
+          protectControl(e.target);
+          window.setTimeout(resetViewportPosition, 30);
+          window.setTimeout(resetViewportPosition, 220);
+        });
+        window.addEventListener("resize", function () {
+          if (!isTextControl(document.activeElement)) return;
+          enforceFontSize(document.activeElement);
+          window.setTimeout(resetViewportPosition, 30);
+        });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", function () {
+            if (isTextControl(document.activeElement)) window.setTimeout(resetViewportPosition, 20);
+          });
+        }
+        if (window.MutationObserver && document.body) {
+          new MutationObserver(function (mutations) {
+            mutations.forEach(function (m) {
+              m.addedNodes.forEach(function (node) {
+                if (node.nodeType !== 1) return;
+                if (isTextControl(node)) protectControl(node);
+                if (node.querySelectorAll) node.querySelectorAll("input,textarea,[contenteditable=true]").forEach(protectControl);
+              });
+            });
+          }).observe(document.body, { childList: true, subtree: true });
+        }
+        window.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && window.parent !== window) window.parent.postMessage({ type: "navi-e-close" }, "*");
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+          document.querySelectorAll("input,textarea,[contenteditable=true]").forEach(protectControl);
+          resetViewportPosition();
+        });
+      })();
     </script>
   </body>
 </html>
