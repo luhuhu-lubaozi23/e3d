@@ -269,6 +269,8 @@
         box-shadow: var(--shadow); display: none;
       }
 
+      #eGuide.eg-prewarming { opacity: 0 !important; visibility: visible !important; pointer-events: none !important; z-index: -1 !important; }
+
       /* ---------- landing cover ---------- */
       body.cover-active #scene { filter: blur(10px) saturate(1.06); transform: scale(1.04); }
       #scene { transition: filter .9s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
@@ -2004,15 +2006,40 @@ function closeGuide() {
     try { eNavReturnFocus.focus(); } catch (err) {}
   }
 }
-/* Prewarm Navi E as soon as the user shows intent (hover/click E building),
-   so opening the navigation usually feels instant. */
+/* Prewarm Navi E offscreen as soon as the page/cover loads or the user shows intent. */
 function prewarmENav() {
-  if (!eNavFrame.getAttribute("src")) ensureENavFrame();
+  if (eNavFrame.getAttribute("src")) return;
+  if (eGuideEl.hidden) {
+    eGuideEl.classList.add("eg-prewarming");
+    eGuideEl.hidden = false;
+    window.setTimeout(function () {
+      if (eGuideEl.classList.contains("eg-prewarming")) {
+        eGuideEl.classList.remove("eg-prewarming");
+        eGuideEl.hidden = true;
+      }
+    }, 15000);
+  }
+  ensureENavFrame();
 }
 var _eShowInfoBeforePrewarm = showInfo;
 showInfo = function (p) {
   _eShowInfoBeforePrewarm(p);
   if (p && p.key === "teach-e") prewarmENav();
+};
+var _eOpenGuideBeforePrewarm = openGuide;
+openGuide = function (floor, selNum) {
+  eGuideEl.classList.remove("eg-prewarming");
+  return _eOpenGuideBeforePrewarm(floor, selNum);
+};
+var _eOpenGuideRoomBeforePrewarm = openGuideRoom;
+openGuideRoom = function (room) {
+  eGuideEl.classList.remove("eg-prewarming");
+  return _eOpenGuideRoomBeforePrewarm(room);
+};
+var _eCloseGuideBeforePrewarm = closeGuide;
+closeGuide = function () {
+  eGuideEl.classList.remove("eg-prewarming");
+  _eCloseGuideBeforePrewarm();
 };
 if (typeof renderer !== "undefined" && renderer.domElement && typeof raycaster !== "undefined" && typeof pickables !== "undefined") {
   renderer.domElement.addEventListener("pointermove", function (event) {
@@ -2029,7 +2056,16 @@ if (typeof renderer !== "undefined" && renderer.domElement && typeof raycaster !
   });
 }
 window.addEventListener("message", function (e) {
-  if (e.source === eNavFrame.contentWindow && e.data && e.data.type === "navi-e-close") closeGuide();
+  if (e.source !== eNavFrame.contentWindow || !e.data) return;
+  if (e.data.type === "navi-e-close") { closeGuide(); return; }
+  if (e.data.type === "navi-e-ready" && eGuideEl.classList.contains("eg-prewarming")) {
+    window.setTimeout(function () {
+      if (eGuideEl.classList.contains("eg-prewarming")) {
+        eGuideEl.classList.remove("eg-prewarming");
+        eGuideEl.hidden = true;
+      }
+    }, 2600);
+  }
 });
 document.getElementById("eGuideClose").addEventListener("click", closeGuide);
 document.getElementById("eGuideCloseTop").addEventListener("click", closeGuide);
@@ -2058,6 +2094,9 @@ document.addEventListener("click", function (e) {
     window.setTimeout(function () { cover.hidden = true; }, 720);
   }
   enterBtn.addEventListener("click", enterCampus);
+  window.setTimeout(function () {
+    if (typeof prewarmENav === "function") prewarmENav();
+  }, 1200);
   document.addEventListener("keydown", function (e) {
     if (!leaving && e.key === "Tab") { e.preventDefault(); enterBtn.focus(); }
   });
