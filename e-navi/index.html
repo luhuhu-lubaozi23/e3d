@@ -121,6 +121,7 @@
           if (txt) txt.textContent = pct >= 90 ? ("正在初始化 " + pct + "%") : ("加载中 " + pct + "%");
         }).then(function (unityInstance) {
           document.querySelector("#unity-loading-bar").style.display = "none";
+          if (window.parent !== window) window.parent.postMessage({ type: "navi-e-ready" }, "*");
           document.querySelector("#unity-fullscreen-button").onclick = function () {
             unityInstance.SetFullscreen(1);
           };
